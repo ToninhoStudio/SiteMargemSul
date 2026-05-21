@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Margem Sul Roleplay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#040816;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#00c27a;
+  border-radius:20px;
+}
+
+/* HEADER */
+
+header{
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 35px;
+
+  background:#111827;
+
+  border-bottom:1px solid rgba(255,255,255,0.05);
+
+  z-index:9999;
+
+}
+
+/* LOGO */
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.logo-box{
+
+  width:72px;
+  height:72px;
+
+  border-radius:18px;
+
+  background:linear-gradient(135deg,#00ff66,#00d5ff,#ff0000);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:28px;
+  font-weight:800;
+
+  box-shadow:0 0 35px rgba(0,255,128,0.35);
+
+}
+
+.logo h1{
+
+  font-size:45px;
+  font-weight:800;
+
+}
+
+.white{
+  color:white;
+}
+
+.green{
+  color:#00d084;
+}
+
+.red{
+  color:#ff4747;
+}
+
+/* NAV */
+
+nav{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a{
+
+  color:#aeb4c0;
+
+  padding:16px 24px;
+
+  border-radius:14px;
+
+  font-weight:700;
+
+  transition:0.25s;
+
+  text-decoration:none;
+
+}
+
+nav a:hover{
+
+  background:#1f2937;
+  color:white;
+
+}
+
+nav a.active{
+
+  background:#00b67a;
+  color:white;
+
+  box-shadow:0 0 25px rgba(0,182,122,0.45);
+
+}
+
+/* HERO */
+
+.hero{
+
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:170px 35px 80px;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.82),rgba(0,0,0,0.85)),
+  url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop')
+  center/cover;
+
+}
+
+.hero-box{
+
+  width:100%;
+  max-width:1700px;
+
+  background:rgba(0,0,0,0.55);
+
+  border:1px solid rgba(0,255,128,0.1);
+
+  border-radius:38px;
+
+  padding:90px 60px;
+
+  text-align:center;
+
+  backdrop-filter:blur(10px);
+
+}
+
+.hero h2{
+
+  font-size:110px;
+  font-weight:800;
+
+  line-height:1.05;
+
+  margin-bottom:35px;
+
+}
+
+.hero p{
+
+  font-size:28px;
+
+  color:#c0c7d6;
+
+  max-width:1100px;
+
+  margin:auto;
+
+  line-height:1.8;
+
+  margin-bottom:55px;
+
+}
+
+/* BUTTON */
+
+.discord-btn{
+
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+
+  background:#ef2323;
+
+  color:white;
+
+  padding:24px 52px;
+
+  border-radius:24px;
+
+  font-size:30px;
+  font-weight:700;
+
+  transition:0.3s;
+
+  text-decoration:none;
+
+  box-shadow:0 0 35px rgba(255,0,0,0.35);
+
+}
+
+.discord-btn:hover{
+
+  transform:translateY(-6px) scale(1.03);
+
+}
+
+/* CARDS */
+
+.cards{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(500px,1fr));
+
+  gap:40px;
+
+  padding:70px 35px 130px;
+
+}
+
+.card{
+
+  background:#101826;
+
+  border-radius:30px;
+
+  padding:50px;
+
+  border:1px solid rgba(255,255,255,0.05);
+
+  transition:0.3s;
+
+}
+
+.card:hover{
+
+  transform:translateY(-8px);
+
+  border-color:#00d084;
+
+  box-shadow:0 0 35px rgba(0,208,132,0.12);
+
+}
+
+.card i{
+
+  font-size:55px;
+
+  margin-bottom:30px;
+
+}
+
+.card h3{
+
+  font-size:55px;
+
+  margin-bottom:25px;
+
+}
+
+.card p{
+
+  color:#b9c1cf;
+
+  line-height:1.9;
+
+  font-size:22px;
+
+}
+
+/* FOOTER */
+
+footer{
+
+  text-align:center;
+
+  padding:40px;
+
+  background:#020617;
+
+  color:#6b7280;
+
+  border-top:1px solid rgba(255,255,255,0.05);
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+  header{
+    flex-direction:column;
+    gap:25px;
+  }
+
+  .hero h2{
+    font-size:70px;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .hero{
+    padding-top:240px;
+  }
+
+  .hero h2{
+    font-size:42px;
+  }
+
+  .hero p{
+    font-size:18px;
+  }
+
+  .discord-btn{
+    font-size:18px;
+    padding:18px 28px;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .card h3{
+    font-size:34px;
+  }
+
+  nav{
+    justify-content:center;
+  }
+
+  nav a{
+    padding:12px 14px;
+    font-size:14px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+
+    <div class="logo-box">
+      PUR
+    </div>
+
+    <h1>
+
+      <span class="white">PORTUGAL</span>
+
+      <span class="green"> ULTRA </span>
+
+      <span class="red">RP</span>
+
+    </h1>
+
+  </div>
+
+  <nav>
+
+    <a class="active" href="#inicio">
+      Início
+    </a>
+
+    <a href="#regras">
+      Regras de RP
+    </a>
+
+    <a href="#staff">
+      Equipa Staff
+    </a>
+
+    <a href="#loja">
+      Loja PUR
+    </a>
+
+    <a href="#formularios">
+      Formulários
+    </a>
+
+    <a href="#orgs">
+      Discords Orgs/Corps
+    </a>
+
+    <a href="#tos">
+      Termos de Serviço
+    </a>
+
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+  <div class="hero-box">
+
+    <h2>
+
+      BEM-VINDO AO
+
+      <span class="green">Margem </span>
+
+      <span class="red"> Sul </span>
+
+    </h2>
+
+    <p>
+
+      O patamar supremo do Roleplay em Portugal.
+      Uma simulação real, imersiva e feita
+      a pensar na comunidade.
+
+    </p>
+
+    <a href="https://discord.gg/" class="discord-btn">
+
+      <i class="fab fa-discord"></i>
+
+      Entrar no Discord da Cidade
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- REGRAS -->
+
+<section id="regras" class="cards">
+
+  <div class="card">
+
+    <i class="fas fa-book green"></i>
+
+    <h3>Regras de RP</h3>
+
+    <p>
+
+      Respeita todos os jogadores, evita toxicidade
+      e mantém sempre um roleplay realista.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- STAFF -->
+
+<section id="staff" class="cards">
+
+  <div class="card">
+
+    <i class="fas fa-user-shield red"></i>
+
+    <h3>Equipa Staff</h3>
+
+    <p>
+
+      Administração ativa disponível diariamente
+      para suporte e resolução de problemas.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- LOJA -->
+
+<section id="loja" class="cards">
+
+  <div class="card">
+
+    <i class="fas fa-store green"></i>
+
+    <h3>Loja PUR</h3>
+
+    <p>
+
+      Compra packs exclusivos, VIPs e benefícios
+      especiais para a tua experiência.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FORMULARIOS -->
+
+<section id="formularios" class="cards">
+
+  <div class="card">
+
+    <i class="fas fa-file-alt red"></i>
+
+    <h3>Formulários</h3>
+
+    <p>
+
+      Faz candidaturas para staff, whitelist
+      e organizações oficiais.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ORGS -->
+
+<section id="orgs" class="cards">
+
+  <div class="card">
+
+    <i class="fab fa-discord green"></i>
+
+    <h3>Discords Orgs/Corps</h3>
+
+    <p>
+
+      Acede aos Discords oficiais das organizações
+      e corporações da cidade.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TERMOS -->
+
+<section id="tos" class="cards">
+
+  <div class="card">
+
+    <i class="fas fa-scale-balanced red"></i>
+
+    <h3>Termos de Serviço</h3>
+
+    <p>
+
+      Consulta todas as políticas oficiais,
+      regras e termos da comunidade.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 Margem Sul Roleplay — Todos os direitos reservados.
+
+</footer>
+
+</body>
+</html>
